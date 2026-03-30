@@ -1,0 +1,91 @@
+# Deploy workflow template
+#
+# After setting up your Azure Function App, copy this file to deploy.yml
+# (or any name ending in .yml) and configure the required secrets/variables:
+#
+#   Repository variable : AZURE_FUNCTIONAPP_NAME  (Settings > Variables > Actions)
+#   Repository secret   : AZURE_PUBLISH_PROFILE   (Settings > Secrets > Actions)
+#
+# See AZURE_SETUP.md for full instructions.
+
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  AZURE_FUNCTIONAPP_NAME: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+  AZURE_FUNCTIONAPP_PACKAGE_PATH: '.func-package'
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    name: Test
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v5
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv (pinned)
+        run: python -m pip install --disable-pip-version-check uv==0.11.2
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Run tests
+        run: uv run pytest tests/ -v --tb=short
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    needs: test
+    name: Deploy to Azure Functions
+    environment: production
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v5
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv (pinned)
+        run: python -m pip install --disable-pip-version-check uv==0.11.2
+
+      - name: Generate requirements.txt for Azure Functions
+        run: uv export --no-hashes --no-editable --no-emit-project -o requirements.txt
+
+      - name: Build deployment package with dependencies
+        run: |
+          rm -rf .func-package
+          mkdir -p .func-package/.python_packages/lib/site-packages
+          cp *.py .func-package/
+          cp host.json .func-package/
+          pip install --target=".func-package/.python_packages/lib/site-packages" -r requirements.txt
+
+      - name: Deploy to Azure Functions
+        uses: Azure/functions-action@02a16c5f3a5707fa97fca56c202cc2ef6cc7dccb  # v1
+        with:
+          app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}
+          package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}
+          scm-do-build-during-deployment: false
+          enable-oryx-build: false

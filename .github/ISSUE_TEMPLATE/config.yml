@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage questions and general support
+    url: https://atlonglastanalytics.com
+    about: For questions about using Vigil, reach out via the AtLongLast Analytics website.
+  - name: Security vulnerabilities
+    url: https://github.com/AtLongLastAnalytics/vigil/blob/main/SECURITY.md
+    about: Please report security issues privately — do not open a public issue.

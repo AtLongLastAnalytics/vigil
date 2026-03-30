@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Python dependencies — targets pyproject.toml
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    assignees:
+      - "AtLongLastAnalytics"
+    labels:
+      - "dependencies"
+
+  # GitHub Actions — keeps pinned SHAs current
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    assignees:
+      - "AtLongLastAnalytics"
+    labels:
+      - "dependencies"
+      - "ci"

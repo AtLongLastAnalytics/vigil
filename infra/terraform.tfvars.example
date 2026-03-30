@@ -1,0 +1,26 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit real values.
+
+# ── Infrastructure ────────────────────────────────────────────────────────────
+resource_group_name          = "vigil-rg"
+location                     = "eastus"
+function_app_name            = "vigil-func-abc123"       # must be globally unique
+runtime_storage_account_name = "vigilfnstore"            # 3-24 chars, lowercase, no hyphens
+
+# Optional: paste your Application Insights connection string to enable structured logging
+# app_insights_connection_string = "InstrumentationKey=...;IngestionEndpoint=..."
+
+# ── Required app settings ─────────────────────────────────────────────────────
+synapse_endpoint    = "https://<workspace-name>.dev.azuresynapse.net"
+acs_endpoint        = "https://<acs-resource-name>.communication.azure.com"
+sender_address      = "DoNotReply@<verified-domain>.azurecomm.net"
+recipient_addresses = "user1@example.com,user2@example.com"
+blob_storage_account_url = "https://<reports-storage-account-name>.blob.core.windows.net"
+
+# ── Optional app settings (defaults match config.py) ─────────────────────────
+# managed_identity_client_id = ""
+# hours_back                 = 24
+# timezone                   = "US/Eastern"
+# monitor_schedule           = "0 0 12,14 * * *"
+# blob_container_name        = "reports"
+# blob_folder_path           = "dailysnapshots"

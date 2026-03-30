@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AZURE_FUNCTIONS_ENVIRONMENT": "Development",
+    "SYNAPSE_ENDPOINT": "https://<workspace-name>.dev.azuresynapse.net",
+    "ACS_ENDPOINT": "https://<acs-resource-name>.communication.azure.com",
+    "SENDER_ADDRESS": "DoNotReply@<verified-domain>.azurecomm.net",
+    "RECIPIENT_ADDRESSES": "user1@example.com,user2@example.com",
+    "MANAGED_IDENTITY_CLIENT_ID": "",
+    "HOURS_BACK": "24",
+    "MONITOR_SCHEDULE": "0 0 6,8 * * *",
+    "BLOB_STORAGE_ACCOUNT_URL": "https://<storage-account-name>.blob.core.windows.net",
+    "BLOB_CONTAINER_NAME": "reports",
+    "BLOB_FOLDER_PATH": "dailysnapshots"
+  }
+}
+
