@@ -82,7 +82,7 @@ jobs:
           pip install --target=".func-package/.python_packages/lib/site-packages" -r requirements.txt
 
       - name: Deploy to Azure Functions
-        uses: Azure/functions-action@02a16c5f3a5707fa97fca56c202cc2ef6cc7dccb  # v1
+        uses: Azure/functions-action@ac2abfb0e49d12ed5d273a3cb39f01bdd1654c43  # v1
         with:
           app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}
           package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
